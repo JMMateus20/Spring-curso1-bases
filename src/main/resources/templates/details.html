@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${ title }"></title>
+</head>
+<body>
+    <h1 th:text="${ title }"></h1>
+    <p th:text="${ user.getName() }"></p>
+    <p th:text="${ user.getLastName() }"></p>
+    <p th:if="${ user.getEmail() }" th:text="${ user.getEmail() }"></p>
+    <!-- Esto es como un else  -->
+    <p th:if="${ not (user.getEmail() != null) }" th:text="${ 'No tiene correo' }"></p>
+</body>
+</html>

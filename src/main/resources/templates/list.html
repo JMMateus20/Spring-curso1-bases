@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${ title }"></title>
+</head>
+<body>
+    <h1 th:text="${ title }"></h1>
+    <div th:if="${ users.isEmpty() }">No tiene usuarios!</div>
+
+    <table th:if="${ not (users.isEmpty()) }">
+        <thead>
+            <tr>
+                <th>name</th>
+                <th>apellido</th>
+                <th>email</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="user : ${users}"> <!-- ForEach para recorrer colecciones -->
+                <td th:text="${ user.getName() }"></td>
+                <td th:text="${ user.getLastName() }"></td>
+                <td th:if="${ user.getEmail() }" th:text="${ user.getEmail() }"></td>
+                <td th:if="${ not (user.getEmail() != null) }" th:text="${ 'Sin correo' }"></td>
+            </tr>
+        </tbody>
+    </table>
+    <a th:href="@{/details2}">Ver Detalles</a>
+    <a th:href="@{'/api/params/foo?message=' + ${title}}">Ver Parametros</a>
+    <a th:href="@{'/api/params/bar?text=' + ${title} + '&code=5'}">Ver bar params</a>
+    <a th:href="@{'/api/var/baz/'+ ${title}}">Ver pathvariable</a>
+
+
+
+</body>
+</html>
